@@ -1,0 +1,134 @@
+
+<html>
+<head>
+    <title>Алгоритмика - Школа программирования и математики в Уссурийске</title>
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+           <div class="logo"><a href="#">Алгоритмика</a></div>
+           <ul class="menu-links">
+                <li><a href="#courses">Курсы</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+           </ul>
+       </div>
+    </nav>
+    <header class="header">
+        <div class="header-content">
+           <h1>Международная школа программирования и математики "Алгоритмика"</h1>
+           <img src="https://avatars.mds.yandex.net/get-altay/2035926/2a0000016d2ff20250dc842d8c59da2fa6cf/orig">
+           <p>Успей записаться на новый учебный год! Развиваем логику и готовим к будущему.</p>
+           <a href="#courses" class="btn-primary">Выбрать курс</a>
+       </div>
+    </header>
+    <section class="advantages">
+       <h2 class="advantages-title">Почему родители выбирают нас?</h2>
+       <div class="advantages-grid">
+           <div class="advantage-card">
+               <i class="fas fa-rocket"></i>
+               <h3>Развитие логики</h3>
+               <p>Наши курсы учат детей не просто писать код, а мыслить структурно и находить решения сложных задач.</p>
+           </div>
+           <div class="advantage-card">
+               <i class="fas fa-chart-line"></i>
+               <h3>Современные технологии</h3>
+               <p>Мы используем передовые образовательные платформы и языки программирования, востребованные в IT-индустрии.</p>
+           </div>
+           <div class="advantage-card">
+               <i class="fas fa-users"></i>
+               <h3>Опытные наставники</h3>
+               <p>Наши преподаватели — практикующие специалисты с опытом работы с детьми и педагогическим образованием.</p>
+           </div>
+       </div>
+   </section>
+
+
+   <section id="courses" class="courses">
+       <h2 class="courses-title">Линейка курсов</h2>
+       <div class="courses-grid">
+           <div class="course-card">
+               <h4>Программирование на Scratch (7-9 лет)</h4>
+               <p>Создание игр и анимаций в визуальной среде. Идеальный старт для самых маленьких.</p>
+           </div>
+           <div class="course-card">
+               <h4>Python для начинающих (10-14 лет)</h4>
+               <p>Изучение одного из самых популярных языков программирования через создание проектов.</p>
+           </div>
+           <div class="course-card">
+               <h4>Разработка игр на Unity (12-16 лет)</h4>
+               <p>Погружение в мир геймдева. Создание собственных игр с нуля.</p>
+           </div>
+           <div class="course-card">
+               <h4>Математика + Программирование (9-12 лет)</h4>
+               <p>Уникальный курс, где математические задачи решаются с помощью написания кода.</p>
+           </div>
+       </div>
+   </section>
+
+
+   <section id="reviews" class="reviews">
+       <h2 class="reviews-title">Отзывы</h2>
+       <div class="review-card">
+           <h4>Алиса Смирнова</h4>
+           <p>Чудесная школа программирования с внимательными и квалифицированными педагогами. Для детей разработана интересная и увлекательная программа обучения. Ребенку 7 лет, и она с большим удовольствием посещает занятия</p>
+       </div>
+       <div class="review-card">
+           <h4>Ольга Борисенко</h4>
+           <p>Здравствуйте, хочу оставить отзыв!! Сын ходит уже 2 год, ему очень нравится, группа не большая и преподаватель успевает каждому уделить время. Очень нравится, что занятия регулярные</p>
+       </div>
+       <div class="review-card">
+           <h4>Александра Юрьевна</h4>
+           <p>Отличное место для развития ребенка,интересный ,современный материал,правильная подача в соответствии с возрастными особенностями, индивидуальный подход.Руководитель Анастасия обворожительный профессионал.Работают с душой,трепетно относятся к успехам каждого</p>
+       </div>
+   </section>
+
+    <h5>Свяжитесь с нами для консультации по курсу!</h5>
+        
+    <div class="form-container">
+        <h2>Оставьте свои данные и мы Вам перезвоним</h2>
+        <form id="gymForm" action="#" method="post">
+
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone"></i> Номер телефона</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                <small id="phone-error" style="color:red; display:none;">Пожалуйста, введите корректный номер телефона.</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Отправить</button>
+
+        </form>
+    </div>
+
+    <script src="https://unpkg.com/imask"></script>
+    <script>
+        const phoneInput = document.getElementById('phone');
+
+        IMask(phoneInput, {
+             mask: '+{7} (000) 000-00-00'
+         });
+
+         document.getElementById('gymForm').addEventListener('submit', function(event) {
+             const phoneValue = phoneInput.value.replace(/\D/g, ''); 
+             const phoneError = document.getElementById('phone-error');
+             if (!phoneValue.startsWith('7') || phoneValue.length !== 11) {
+                 event.preventDefault(); 
+                 phoneError.style.display = 'block';
+                 return false;
+             } else {
+                 phoneError.style.display = 'none';
+                 alert('Ваша заявка принята! Мы скоро с вами свяжемся.');
+             }
+         });
+    </script>
+
+   
+</body>
+</html>
